@@ -7,7 +7,7 @@
 
 ## Executive decision
 
-Night delivery currently loses **₹21.52 per delivered night order** after allocating the full fixed cost of all enabled stores, including store-nights with no orders. Day orders contribute **₹97.17/order** under the same cost sheet. The free-delivery arm generated **14.85% more night orders per assigned user**, but contribution per assigned user was **₹14.19 lower**; AOV and user-level conversion did not move detectably, and the order lift decayed to zero in week 8.
+Night delivery currently loses **₹21.52 per delivered night order** after allocating the full fixed cost of all enabled stores, including store-nights with no orders. Day orders contribute **₹97.17/order** under the same cost sheet. The free-delivery arm generated **14.85% more night orders per assigned user**, but contribution per assigned user was **₹14.07 lower**; AOV and user-level conversion did not move detectably, and the order lift decayed to zero in week 8.
 
 **Recommendation:** stop blanket free delivery. Keep night delivery only as a tightly managed service while reducing coverage or improving economics in Gurugram and Hyderabad first. Bengaluru is near break-even (−₹1.77/order); Mumbai is −₹9.41/order. Reassess after a fee/coverage test with a defined contribution target. The experiment supports incremental night frequency, but not durable habit formation or positive economics.
 
@@ -72,7 +72,7 @@ All four night cities are margin-negative. Bengaluru is closest to break-even; H
 | Night orders/user | 0.7467 | 0.6501 | +0.0966; **+14.85%** (difference CI +0.0670 to +0.1262) | <0.001 |
 | All-order AOV | ₹558.59 | ₹558.15 | +₹0.44 (−₹2.26, +₹3.09) | 0.777 |
 | Night AOV | ₹475.54 | ₹474.54 | +₹0.99 (−₹4.30, +₹6.04) | 0.704 |
-| Contribution/user, all orders | ₹311.96 | ₹326.15 | **−₹14.19** (−₹20.41, −₹7.96) | <0.001 |
+| Contribution/user, all orders | ₹312.02 | ₹326.09 | **−₹14.07** (−₹20.30, −₹7.85) | <0.001 |
 | Contribution/user, night orders only | −₹24.53 | −₹5.45 | −₹19.08 (−₹20.39, −₹17.78) | <0.001 |
 
 “Conversion” here means at least one delivered order per assigned user. There is no visit/session denominator in the supplied data, so this is not session conversion. AOV is conditional on orders; the user-cluster bootstrap accounts for repeated orders per assigned customer. The experiment is randomized, but this readout covers only 8 weeks and one half of users received the subsidy.
@@ -96,6 +96,7 @@ AI helped draft cleaning logic, SQL and the experiment summary. I checked every 
 Night users placed **3.439 daytime orders/user** during the launch window, versus **3.437** among users without a night order. This is descriptive and nearly zero difference, not evidence that night ordering creates daytime demand.
 
 A simple linear trend on the 8 weekly night-order totals (3,946; 3,766; 3,791; 3,560; 3,538; 3,637; 3,567; 3,538) forecasts **3,436; 3,384; 3,332; 3,281** night orders for the next four weeks. Approximate 95% prediction ranges are 3,162–3,710; 3,091–3,678; 3,017–3,648; and 2,942–3,620. This short-history forecast is a planning baseline, not a seasonal model.
+
 
 
 
