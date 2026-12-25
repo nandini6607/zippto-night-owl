@@ -1,4 +1,7 @@
-﻿# Zippto Night Owl: decision report
+﻿---
+---
+
+# Zippto Night Owl: decision report
 
 **Decision date:** 25 Dec 2026 · **Measurement window:** 28 Sep–22 Nov 2026 (8 complete launch weeks) · **Currency:** INR
 
@@ -74,7 +77,7 @@ All four night cities are margin-negative. Bengaluru is closest to break-even; H
 
 “Conversion” here means at least one delivered order per assigned user. There is no visit/session denominator in the supplied data, so this is not session conversion. AOV is conditional on orders; the user-cluster bootstrap accounts for repeated orders per assigned customer. The experiment is randomized, but this readout covers only 8 weeks and one half of users received the subsidy.
 
-**Novelty check.** Free-vs-control night orders/user/week lift falls from **36.6% in week 1** to **27.2% in week 2**, **7.5% in week 7**, and **approximately 0% in week 8**. A user-level comparison of average weeks 7–8 against weeks 1–2 gives a free-minus-control change of **−0.0222 night orders/user/week** (95% CI −0.0279 to −0.0165, p<0.001). The initial boost is not persisting at the end of the observed window.
+**Novelty check.** Free-vs-control night orders/user/week lift falls from **36.6% in week 1** to **27.2% in week 2**, **7.5% in week 7**, and **approximately 0% in week 8**. Night delivery fee compliance was clear: mean fee was ₹0/order in free delivery and ₹25/order in control. A user-level comparison of average weeks 7–8 against weeks 1–2 gives a free-minus-control change of **−0.0222 night orders/user/week** (95% CI −0.0279 to −0.0165, p<0.001). The initial boost is not persisting at the end of the observed window.
 
 ## Dashboard (M5)
 
@@ -93,4 +96,6 @@ AI helped draft cleaning logic, SQL and the experiment summary. I checked every 
 Night users placed **3.439 daytime orders/user** during the launch window, versus **3.437** among users without a night order. This is descriptive and nearly zero difference, not evidence that night ordering creates daytime demand.
 
 A simple linear trend on the 8 weekly night-order totals (3,946; 3,766; 3,791; 3,560; 3,538; 3,637; 3,567; 3,538) forecasts **3,436; 3,384; 3,332; 3,281** night orders for the next four weeks. Approximate 95% prediction ranges are 3,162–3,710; 3,091–3,678; 3,017–3,648; and 2,942–3,620. This short-history forecast is a planning baseline, not a seasonal model.
+
+
 

@@ -10,4 +10,5 @@ Reproducible analysis for the 16-week Zippto dataset. Source customer-level data
 4. Serve the dashboard with `py -3 -m http.server 8000` and open `http://localhost:8000/dashboard.html`.
 5. `queries.sql` contains the DuckDB query equivalents. The cleaned staging CSVs are local-only and ignored by Git.
 
-The report is [`report.md`](report.md); the one-page CFO decision memo is [`memo.md`](memo.md).
+The report is [`report.md`](report.md) (published as `report.html` on Pages); the one-page CFO memo is [`memo.md`](memo.md) (published as `memo.html`). The workflow in `.github/workflows/pages.yml` deploys the dashboard and report when the `main` branch is pushed.
+

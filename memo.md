@@ -1,4 +1,7 @@
-﻿# CFO memo | Zippto Night Owl
+﻿---
+---
+
+# CFO memo | Zippto Night Owl
 
 **Decision: stop blanket free delivery; constrain night coverage while fixing city economics.** Keep the service under a short, measured operating plan rather than scaling the subsidy on a “habit” claim.
 
@@ -15,3 +18,4 @@ Pause the free-delivery subsidy. Review coverage first in **Hyderabad (−₹52.
 ### Risks and limits
 
 The experiment randomized the fee offer and is balanced on city and pre-period activity, but the dataset has no session visits, so “conversion” is assigned-user order incidence. The 8-week window shows a novelty decay but cannot prove long-term retention. The cost sheet may omit labor, shrink and customer-support costs; adding them would worsen margin. The forecast is a linear 8-week baseline and should not be used for staffing without checking weekday/holiday patterns.
+
