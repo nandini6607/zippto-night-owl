@@ -83,10 +83,15 @@ def main():
     night = since[since.night].copy()
     day = since[~since.night].copy()
     city_night_orders = night.groupby('city').size()
-    # Allocate total fixed costs, including empty store-nights, over each city's full launch-period night volume.
-    city_fixed_per_order = (fixed_by_city / city_night_orders).to_dict()
+    # Allocate each city-week's full fixed cost across that week's night orders, including empty store-nights.
+    city_week_orders = night.groupby(['city','week']).size()
+    weekly_fixed_by_city = (enabled_by_city * 7 * per_store_night).to_dict()
+    city_week_fixed_per_order = {(city,int(week)):float(weekly_fixed_by_city[city]/count) for (city,week),count in city_week_orders.items()}
     since['store_cost_alloc'] = 0.0
-    since.loc[since.night, 'store_cost_alloc'] = since.loc[since.night, 'city'].map(city_fixed_per_order)
+    night_idx = since.index[since.night]
+    night_keys = pd.MultiIndex.from_frame(since.loc[night_idx,['city','week']])
+    since.loc[night_idx,'store_cost_alloc'] = [city_week_fixed_per_order[(city,int(week))] for city,week in night_keys]
+    assert abs(float(since.store_cost_alloc.sum()) - fixed_total) < 0.01
     since['variable_margin'] = since.revenue - since.rider_cost - since.packaging_cost
     since['contribution_margin'] = since.variable_margin - since.store_cost_alloc
     night = since[since.night].copy(); day = since[~since.night].copy()
@@ -240,6 +245,7 @@ def main():
 
 if __name__=='__main__':
     main()
+
 
 
 

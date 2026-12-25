@@ -43,7 +43,7 @@ After deduplication and test removal, the dataset contains 316,981 delivered ord
 
 ## Unit economics (M2)
 
-The cost sheet defines net revenue as `22% × (GMV − discount) + delivery fee`. Contribution then subtracts rider cost by local hour, ₹7 packaging/order, and night store cost. There are **16 night-enabled stores (4/city) × 56 nights × ₹2,300 = ₹2,060,800** in fixed night cost. The full amount is included even when a store-night has no orders; for city averages it is allocated over that city’s launch-period night orders. Refunds are shown in Q2/Q9 and are not included in the cost sheet’s stated contribution formula.
+The cost sheet defines net revenue as `22% × (GMV − discount) + delivery fee`. Contribution then subtracts rider cost by local hour, ₹7 packaging/order, and night store cost. There are **16 night-enabled stores (4/city) × 56 nights × ₹2,300 = ₹2,060,800** in fixed night cost. The full amount is included even when a store-night has no orders; within each city-week over that week’s night orders, so week-filtered margins retain that week’s complete fixed cost. Refunds are shown in Q2/Q9 and are not included in the cost sheet’s stated contribution formula.
 
 | City | Band | Orders | GMV | Discounts | Delivery fees | Net revenue | Rider cost | Packaging | Night store cost | Contribution/order |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ All four night cities are margin-negative. Bengaluru is closest to break-even; H
 | All-order AOV | ₹558.59 | ₹558.15 | +₹0.44 (−₹2.26, +₹3.09) | 0.777 |
 | Night AOV | ₹475.54 | ₹474.54 | +₹0.99 (−₹4.30, +₹6.04) | 0.704 |
 | Contribution/user, all orders | ₹311.96 | ₹326.15 | **−₹14.19** (−₹20.41, −₹7.96) | <0.001 |
-| Contribution/user, night orders only | −₹24.59 | −₹5.39 | −₹19.20 (−₹20.51, −₹17.89) | <0.001 |
+| Contribution/user, night orders only | −₹24.53 | −₹5.45 | −₹19.08 (−₹20.39, −₹17.78) | <0.001 |
 
 “Conversion” here means at least one delivered order per assigned user. There is no visit/session denominator in the supplied data, so this is not session conversion. AOV is conditional on orders; the user-cluster bootstrap accounts for repeated orders per assigned customer. The experiment is randomized, but this readout covers only 8 weeks and one half of users received the subsidy.
 
@@ -96,6 +96,7 @@ AI helped draft cleaning logic, SQL and the experiment summary. I checked every 
 Night users placed **3.439 daytime orders/user** during the launch window, versus **3.437** among users without a night order. This is descriptive and nearly zero difference, not evidence that night ordering creates daytime demand.
 
 A simple linear trend on the 8 weekly night-order totals (3,946; 3,766; 3,791; 3,560; 3,538; 3,637; 3,567; 3,538) forecasts **3,436; 3,384; 3,332; 3,281** night orders for the next four weeks. Approximate 95% prediction ranges are 3,162–3,710; 3,091–3,678; 3,017–3,648; and 2,942–3,620. This short-history forecast is a planning baseline, not a seasonal model.
+
 
 
 
