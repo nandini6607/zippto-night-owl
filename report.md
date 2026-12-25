@@ -1,4 +1,4 @@
-﻿---
+---
 ---
 
 # Zippto Night Owl: decision report
@@ -29,17 +29,17 @@ After deduplication and test removal, the dataset contains 316,981 delivered ord
 | # | Answer | Query used (DuckDB SQL in [`queries.sql`](queries.sql)) |
 |---:|---|---|
 | 1 | **316,981** cleaned delivered orders | `SELECT COUNT(*) FROM clean_delivered;` |
-| 2 | **Bengaluru ₹32,123,771.74**; **Mumbai ₹29,164,027.49**; **Gurugram ₹17,017,372.66**; **Hyderabad ₹16,815,852.52** net GMV | `SELECT city, SUM(gmv + refund_gmv) ... GROUP BY city ORDER BY 2 DESC;` |
-| 3 | **16.89%** of launch-period delivered orders were night orders (29,343 / 173,726) | `SELECT 100.0 * AVG(CASE WHEN night THEN 1 ELSE 0 END) FROM launch_orders;` |
+| 2 | **Bengaluru ₹32,123,771.74**; **Mumbai ₹29,164,027.49**; **Gurugram ₹17,017,372.66**; **Hyderabad ₹16,815,852.52** net GMV | `SELECT city, SUM(gmv + refund_gmv) AS net_gmv FROM launch_orders GROUP BY city ORDER BY net_gmv DESC;` |
+| 3 | **16.89%** of launch-period delivered orders were night orders (29,343 / 173,726) | `SELECT 100.0 * AVG(CASE WHEN night THEN 1.0 ELSE 0.0 END) FROM launch_orders;` |
 | 4 | Average GMV/order: **night ₹475.08**, **day ₹575.30** | `SELECT night, AVG(gmv) FROM launch_orders GROUP BY night;` |
-| 5 | On time (delivered minutes ≤ promised): **night 80.31%**, **day 66.58%** | `SELECT night, 100.0 * AVG((delivered_minutes <= promised_minutes)::INT) ...;` |
+| 5 | On time (delivered minutes ≤ promised): **night 80.31%**, **day 66.58%** | `SELECT night, 100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1.0 ELSE 0.0 END) FROM launch_orders GROUP BY night;` |
 | 6 | Contribution/order: **night −₹21.52**, **day +₹97.17** | `SELECT night, AVG(contribution_margin) FROM launch_orders GROUP BY night;` |
-| 7 | Most negative night contribution/order: **Hyderabad, −₹52.14** | `SELECT city, AVG(contribution_margin) ... WHERE night GROUP BY city ORDER BY 2 LIMIT 1;` |
-| 8 | Night repeat rate: **85.72%** (7,687 of 8,968 night customers placed 2+ orders) | `WITH n AS (...) SELECT 100.0 * AVG((orders >= 2)::INT) FROM n;` |
-| 9 | Refunded GMV / GMV: **night 2.72%**, **day 1.81%** | `SELECT night, 100.0 * -SUM(refund_gmv) / SUM(gmv) ... GROUP BY night;` |
-| 10 | **3,702 duplicate order rows removed** | `SELECT COUNT(*) FROM (SELECT ROW_NUMBER() OVER (PARTITION BY order_id ...) rn FROM raw_orders) WHERE rn > 1;` |
+| 7 | Most negative night contribution/order: **Hyderabad, −₹52.14** | `SELECT city, AVG(contribution_margin) FROM launch_orders WHERE night GROUP BY city ORDER BY 2 LIMIT 1;` |
+| 8 | Night repeat rate: **85.72%** (7,687 of 8,968 night customers placed 2+ orders) | `WITH n AS (SELECT customer_id, COUNT(*) c FROM launch_orders WHERE night GROUP BY customer_id) SELECT 100.0 * AVG(CASE WHEN c >= 2 THEN 1.0 ELSE 0.0 END) FROM n;` |
+| 9 | Refunded GMV / GMV: **night 2.72%**, **day 1.81%** | `SELECT night, 100.0 * -SUM(refund_gmv) / SUM(gmv) FROM launch_orders GROUP BY night;` |
+| 10 | **3,702 duplicate order rows removed** | `SELECT SUM(n - 1) FROM (SELECT COUNT(*) n FROM raw_orders GROUP BY order_id);` |
 | 11 | **102,224 raw rows** were stamped UTC (`Z`) | `SELECT COUNT(*) FROM raw_orders WHERE ends_with(created_at, 'Z');` |
-| 12 | Night orders per assigned user: **free delivery 0.7467**, **control 0.6501**; **+14.85% lift** | `SELECT experiment_group, AVG(night_orders) FROM assigned_users LEFT JOIN ... GROUP BY 1;` |
+| 12 | Night orders per assigned user: **free delivery 0.7467**, **control 0.6501**; **+14.85% lift** | `WITH u AS (SELECT a.customer_id, a.experiment_group, COUNT(d.order_id) FILTER (WHERE d.night) n FROM assignments a LEFT JOIN launch_orders d ON d.customer_id = a.customer_id GROUP BY 1, 2) SELECT AVG(n) FILTER (WHERE experiment_group = 'free_delivery'), AVG(n) FILTER (WHERE experiment_group = 'control'), 100.0 * (AVG(n) FILTER (WHERE experiment_group = 'free_delivery') / AVG(n) FILTER (WHERE experiment_group = 'control') - 1) FROM u;` |
 
 ## Unit economics (M2)
 
